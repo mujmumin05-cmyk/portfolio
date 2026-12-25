@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muj Mumin | UX/UI designer in Birmingham</title>
+  <meta name="description" content="Muj Mumin is a UX/UI designer in Birmingham who turns messy problems into calm products.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Outfit:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+
+  <!-- Icons, used below with <use href="#icon-name"> -->
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="icon-sun" viewBox="0 0 18 18" stroke-width="1.35"><path d="M12 9C12 10.6569 10.6569 12 9 12C7.34315 12 6 10.6569 6 9C6 7.34315 7.34315 6 9 6C10.6569 6 12 7.34315 12 9Z"/><path d="M9 1.5V3M9 15V16.5M1.5 9H3M15 9H16.5M3.75 3.75L4.875 4.875M13.125 13.125L14.25 14.25M3.75 14.25L4.875 13.125M13.125 4.875L14.25 3.75"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 18 18" stroke-width="1.35"><path d="M14.9998 10.875C13.8981 11.3458 12.6807 11.4759 11.5044 11.2487C10.3281 11.0215 9.24674 10.4474 8.39959 9.60024C7.55244 8.75309 6.97829 7.67172 6.7511 6.4954C6.52391 5.31909 6.65407 4.10169 7.12483 3C6.22267 3.38549 5.42881 3.98632 4.81278 4.74986C4.19674 5.51339 3.77734 6.41634 3.59129 7.3796C3.40525 8.34286 3.45825 9.33704 3.74564 10.2751C4.03304 11.2131 4.54607 12.0663 5.23978 12.76C5.9335 13.4538 6.78674 13.9668 7.72476 14.2542C8.66278 14.5416 9.65697 14.5946 10.6202 14.4085C11.5835 14.2225 12.4864 13.8031 13.25 13.187C14.0135 12.571 14.6143 11.7772 14.9998 10.875Z"/></symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 16 16" stroke-width="1.6"><path d="M5 11L11 5M11 10V5H6"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 16 16" stroke-width="1.6"><path d="M8 2V10M11.5 6.5L8 10L4.5 6.5M3 13H13"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 16 16" stroke-width="1.6"><path d="M3 8H13M9 12L13 8L9 4"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 18 18" stroke-width="1.5"><path d="M3 6H15M3 12H15"/></symbol>
+    <symbol id="icon-person" viewBox="0 0 40 40" stroke-width="2.33333"><path d="M26.6673 13.3333C26.6673 17.0152 23.6825 20 20.0007 20C16.3188 20 13.334 17.0152 13.334 13.3333C13.334 9.65139 16.3188 6.66663 20.0007 6.66663C23.6825 6.66663 26.6673 9.65139 26.6673 13.3333Z"/><path d="M6.66602 35C9.16602 28.3333 14.166 25 19.9993 25C25.8327 25 30.8327 28.3333 33.3327 35"/></symbol>
+    <symbol id="icon-image" viewBox="0 0 32 32" stroke-width="1.86667"><path d="M8 5.33337H24C26.2091 5.33337 28 7.12424 28 9.33337V22.6667C28 24.8758 26.2091 26.6667 24 26.6667H8C5.79086 26.6667 4 24.8758 4 22.6667V9.33337C4 7.12424 5.79086 5.33337 8 5.33337Z"/><path d="M14.6673 13.3333C14.6673 14.8061 13.4734 16 12.0007 16C10.5279 16 9.33398 14.8061 9.33398 13.3333C9.33398 11.8605 10.5279 10.6666 12.0007 10.6666C13.4734 10.6666 14.6673 11.8605 14.6673 13.3333Z"/><path d="M28.0007 21.3333L21.334 14.6666L9.33398 26.6666"/></symbol>
+    <symbol id="icon-pencil" viewBox="0 0 24 24" stroke-width="1.6"><path d="M4 20L8 19L18 9L15 6L5 16L4 20Z"/><path d="M13 7L16 10"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 3L14.6 8.6L20 9.3L16 13.3L17 19L12 16.2L7 19L8 13.3L4 9.3L9.4 8.6L12 3Z"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24" stroke-width="1.6"><path d="M5.5 4H9.5C10.3284 4 11 4.67157 11 5.5V9.5C11 10.3284 10.3284 11 9.5 11H5.5C4.67157 11 4 10.3284 4 9.5V5.5C4 4.67157 4.67157 4 5.5 4Z"/><path d="M14.5 4H18.5C19.3284 4 20 4.67157 20 5.5V9.5C20 10.3284 19.3284 11 18.5 11H14.5C13.6716 11 13 10.3284 13 9.5V5.5C13 4.67157 13.6716 4 14.5 4Z"/><path d="M5.5 13H9.5C10.3284 13 11 13.6716 11 14.5V18.5C11 19.3284 10.3284 20 9.5 20H5.5C4.67157 20 4 19.3284 4 18.5V14.5C4 13.6716 4.67157 13 5.5 13Z"/><path d="M14.5 13H18.5C19.3284 13 20 13.6716 20 14.5V18.5C20 19.3284 19.3284 20 18.5 20H14.5C13.6716 20 13 19.3284 13 18.5V14.5C13 13.6716 13.6716 13 14.5 13Z"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24" stroke-width="1.6"><path d="M8 8L4 12L8 16M16 8L20 12L16 16M13.5 6L10.5 18"/></symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 20 20" stroke-width="1.5"><path d="M5.83333 2.5H14.1667C16.0076 2.5 17.5 3.99238 17.5 5.83333V14.1667C17.5 16.0076 16.0076 17.5 14.1667 17.5H5.83333C3.99238 17.5 2.5 16.0076 2.5 14.1667V5.83333C2.5 3.99238 3.99238 2.5 5.83333 2.5Z"/><path d="M6.66699 9.16667V14.1667M6.66699 6.25V6.25833M10.0003 14.1667V9.16667M10.0003 11.25C10.0003 10 10.8337 9.16667 11.917 9.16667C13.0003 9.16667 13.3337 10 13.3337 11.25V14.1667"/></symbol>
+    <symbol id="icon-dribbble" viewBox="0 0 20 20" stroke-width="1.5"><path d="M17.5 10C17.5 14.1421 14.1421 17.5 10 17.5C5.85786 17.5 2.5 14.1421 2.5 10C2.5 5.85786 5.85786 2.5 10 2.5C14.1421 2.5 17.5 5.85786 17.5 10Z"/><path d="M4.16699 5.00008C7.50033 7.50008 11.667 9.16675 16.667 8.33341M6.66699 16.6667C7.50033 12.5001 10.8337 9.16675 15.8337 9.16675M7.50033 2.91675C10.0003 6.25008 11.667 10.4167 12.5003 16.2501"/></symbol>
+    <symbol id="icon-behance" viewBox="0 0 20 20" stroke-width="1.5"><path d="M6.66667 10C7.32971 10 7.96559 9.73661 8.43443 9.26777C8.90327 8.79893 9.16667 8.16304 9.16667 7.5C9.16667 6.83696 8.90327 6.20107 8.43443 5.73223C7.96559 5.26339 7.32971 5 6.66667 5H2.5V10M6.66667 10H2.5M6.66667 10H7.5C8.16304 10 8.79893 10.2634 9.26777 10.7322C9.73661 11.2011 10 11.837 10 12.5C10 13.163 9.73661 13.7989 9.26777 14.2678C8.79893 14.7366 8.16304 15 7.5 15H2.5V10M11.6667 11.6667H11.7296M11.7296 11.6667H17.5C17.404 11.018 17.0921 10.4206 16.6148 9.97089C16.1375 9.52122 15.5226 9.24551 14.8693 9.18828C14.2161 9.13105 13.5626 9.29563 13.0144 9.65546C12.4661 10.0153 12.0552 10.5494 11.8478 11.1715C11.7937 11.3337 11.7543 11.4994 11.7296 11.6667ZM11.7296 11.6667C11.6593 12.1411 11.7068 12.6282 11.8714 13.0842C12.0941 13.701 12.5181 14.2248 13.0751 14.571C13.632 14.9171 14.2894 15.0655 14.9411 14.9922C15.5927 14.9188 16.2006 14.628 16.6667 14.1667M12.5 5.83333H16.6667"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 14 14" stroke-width="1.16667"><path d="M7 11.0834V2.91675M10.5 6.41675L7 2.91675L3.5 6.41675"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page">
+
+    <header class="site-header">
+      <a class="logo" href="#top"><span class="logo__dot"></span>MUJ MUMIN</a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a class="site-nav__link" href="#work">Work</a>
+        <a class="site-nav__link" href="#services">Services</a>
+        <a class="site-nav__link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <div class="theme-switch" role="group" aria-label="Colour theme">
+          <button type="button" data-theme-option="light" aria-label="Light theme" aria-pressed="true"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-sun"/></svg></button>
+          <button type="button" data-theme-option="dark" aria-label="Dark theme" aria-pressed="false"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-moon"/></svg></button>
+        </div>
+        <a class="button button--accent button--small header-cta" href="#contact">Start a project <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg></a>
+        <button class="menu-button" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#icon-menu"/></svg></button>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <section class="hero" aria-label="Introduction">
+        <div class="hero__intro">
+          <h1>UX/UI designer who turns <br><em>messy problems</em> into <br>calm products.</h1>
+          <div>
+            <!-- TODO: fill in the two [brackets] -->
+            <p class="hero__text">I'm Muj Mumin, based in Birmingham. I work with [type of clients] on [type of work].</p>
+            <div class="button-row">
+              <a class="button button--dark" href="#work">See selected work</a>
+              <!-- TODO: set href to your CV file, add the download attribute, and delete data-todo -->
+              <a class="button button--outline" href="#" data-todo="The CV file isn't linked yet."><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-download"/></svg> Download CV</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="portrait">
+          <!-- TODO: replace this div with <img class="portrait__image" src="your-photo.jpg" alt="Portrait of Muj Mumin"> -->
+          <div class="portrait__image image-placeholder"><svg class="icon" width="40" height="40" aria-hidden="true"><use href="#icon-person"/></svg></div>
+          <div class="portrait__caption">
+            <p><strong>Muj Mumin</strong><span>UX/UI Designer · Birmingham</span></p>
+            <span class="tag tag--accent">Open to work</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="work" aria-labelledby="work-title">
+        <p class="eyebrow">Work</p>
+        <h2 id="work-title">Selected work</h2>
+
+        <article class="project">
+          <div class="project__details">
+            <div>
+              <p class="project__year">2026</p>
+              <h3>My Corner</h3>
+              <p class="project__summary">Volunteer coaches run match week through WhatsApp groups that are hard to keep safe for under-18s. I designed a safety-first app where one fixture drives availability, line-ups, payments and chat for four roles.</p>
+            </div>
+            <ul class="stats">
+              <li><strong>312</strong>Screens designed</li>
+              <li><strong>4</strong>User roles</li>
+              <li><strong>120+</strong>Components</li>
+            </ul>
+            <div class="project__footer">
+              <div class="tag-row">
+                <span class="tag tag--outline">Role: Sole UX/UI designer</span>
+                <span class="tag tag--outline">2 months</span>
+              </div>
+              <!-- TODO: set href to the case study page and delete data-todo -->
+              <a class="button button--dark" href="#" data-todo="The My Corner case study isn't linked yet.">Read case study <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-arrow-right"/></svg></a>
+            </div>
+          </div>
+          <div class="project__cover">
+            <!-- TODO: replace this div with <img class="project__image" src="my-corner.jpg" alt="My Corner app screens"> -->
+            <div class="project__image image-placeholder"><svg class="icon" width="32" height="32" aria-hidden="true"><use href="#icon-image"/></svg></div>
+            <div class="tag-row project__tags">
+              <span class="tag tag--accent">Featured</span>
+              <span class="tag tag--white">UI/UX Design</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- TODO: replace [N], set href to the projects page and delete data-todo -->
+        <a class="button button--outline section__more" href="#" data-todo="The projects page isn't linked yet.">View all [N] projects</a>
+      </section>
+
+      <section class="section" id="services" aria-labelledby="services-title">
+        <p class="eyebrow">Services</p>
+        <h2 id="services-title">What I can do for you</h2>
+
+        <!-- Clicking a card ticks the matching option in the contact form (data-service = checkbox value) -->
+        <div class="service-grid">
+          <button class="service-card is-selected" type="button" data-service="Product design" aria-pressed="true">
+            <span class="service-card__icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#icon-pencil"/></svg></span>
+            <span class="service-card__title">Product &amp; UX design</span>
+            <span class="service-card__text">Research, flows, wireframes and high-fidelity UI for web and mobile.</span>
+          </button>
+          <button class="service-card" type="button" data-service="Brand identity" aria-pressed="false">
+            <span class="service-card__icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#icon-star"/></svg></span>
+            <span class="service-card__title">Brand identity</span>
+            <span class="service-card__text">Logo, type, colour and a brand guide your team can actually use.</span>
+          </button>
+          <button class="service-card" type="button" data-service="Design system" aria-pressed="false">
+            <span class="service-card__icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#icon-grid"/></svg></span>
+            <span class="service-card__title">Design systems</span>
+            <span class="service-card__text">Tokens, components and documentation that keep products consistent.</span>
+          </button>
+          <button class="service-card" type="button" data-service="Website" aria-pressed="false">
+            <span class="service-card__icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#icon-code"/></svg></span>
+            <span class="service-card__title">Front-end build</span>
+            <span class="service-card__text">Turning designs into responsive, accessible sites and prototypes.</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact__intro">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title">Let's make <br>something <em>good</em> <br>together.</h2>
+          </div>
+          <div>
+            <!-- TODO: replace the address, set href="mailto:..." and delete data-todo -->
+            <a class="contact__email" href="#" data-todo="The email address isn't added yet.">[your@email.com]</a>
+            <p class="contact__note">I reply within [N] working days.</p>
+            <!-- TODO: set each href to your profile and delete data-todo -->
+            <div class="social-row">
+              <a class="social" href="#" aria-label="LinkedIn" data-todo="LinkedIn isn't linked yet."><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-linkedin"/></svg></a>
+              <a class="social" href="#" aria-label="Dribbble" data-todo="Dribbble isn't linked yet."><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-dribbble"/></svg></a>
+              <a class="social" href="#" aria-label="Behance" data-todo="Behance isn't linked yet."><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#icon-behance"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact__panel">
+          <!-- TODO: add action="https://..." from your form service. Until then nothing is sent. -->
+          <form class="contact-form" method="post" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="name-error" data-error="Add your name so I know who to reply to.">
+              <p class="field__error" id="name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="email-error" data-error="Enter an email address like you@company.com.">
+              <p class="field__error" id="email-error" hidden></p>
+            </div>
+            <fieldset>
+              <legend>I need help with</legend>
+              <div class="chip-row">
+              <label class="chip"><input type="checkbox" name="help" value="Product design" checked><span>Product design</span></label>
+              <label class="chip"><input type="checkbox" name="help" value="Brand identity"><span>Brand identity</span></label>
+              <label class="chip"><input type="checkbox" name="help" value="Design system"><span>Design system</span></label>
+              <label class="chip"><input type="checkbox" name="help" value="Website"><span>Website</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="message">Tell me about your project</label>
+              <textarea id="message" name="message" placeholder="Goals, timeline, budget range…" required aria-describedby="message-error" data-error="Tell me a little about your project."></textarea>
+              <p class="field__error" id="message-error" hidden></p>
+            </div>
+            <button class="button button--accent button--full" type="submit">Send message <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#icon-arrow-right"/></svg></button>
+          </form>
+
+          <div class="form-success" tabindex="-1" hidden>
+            <h3>Thanks, <span data-first-name></span>.</h3>
+            <p>I'll reply within [N] working days.</p>
+            <button class="button button--on-dark" type="button" data-send-another>Send another message</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Muj Mumin · Designed in Birmingham</p>
+      <a href="#top">Back to top <svg class="icon" width="14" height="14" aria-hidden="true"><use href="#icon-arrow-up"/></svg></a>
+    </footer>
+
+  </div>
+
+  <div class="notice" role="status" aria-live="polite"></div>
+
+</body>
+</html>
