@@ -35,7 +35,7 @@ body{margin:0}
 .t60{font-size:60px;line-height:72px}
 .t40{font-size:40px;line-height:48px}
 .t32{font-size:32px;line-height:40px}
-.src{color:inherit;text-decoration:underline!important;text-underline-offset:3px}
+.src{color:inherit;text-decoration:underline!important;text-underline-offset:2px}
 .src:hover{color:var(--t)}
 .hero{min-height:798px;align-items:stretch!important}
 .hs{position:relative;flex:804 1 0;min-width:0;height:750px;border-radius:32px;background:var(--ph);overflow:hidden}
@@ -2205,6 +2205,9 @@ body{margin:0}
 85.172%{scale:0.005 1}
 99.397%{scale:1 1}
 100%{scale:1 1}}
+@media (min-width:621px){.mh72{min-height:72px}
+.mh61{min-height:61px}
+.mh48{min-height:48px}}
 @media (max-width:1240px){
 .hero{flex-direction:column;min-height:0!important}
 .hero>*{flex:none!important;width:100%!important;max-width:none!important}
