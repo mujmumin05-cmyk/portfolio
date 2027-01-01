@@ -1,0 +1,119 @@
+/* Honeycomb portrait. Tiles sit over the photo and flip to show it. */
+
+.honeycomb {
+  --honey: #f5c518;
+  --honey-plain: #f7cb34; /* a touch lighter than the gaps, so they show between yellow tiles */
+  --honey-fill: #f8d65d;
+  --honey-line: #e0b30f;
+  --amber: #c98a0a;  /* the two steps between yellow and black */
+  --umber: #573a0c;
+  --ink-tile: #161412;
+  --flip-time: 0.45s; /* keep in step with FLIP_TIME in honeycomb.js */
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--honey);
+  touch-action: pan-y; /* sliding sideways flips tiles, up and down still scrolls */
+}
+
+.honeycomb__tile {
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform var(--flip-time) cubic-bezier(0.4, 0, 0.15, 1) var(--delay, 0s);
+}
+
+/* Tiles at rest are drawn flat, which keeps a wide honeycomb quick */
+.honeycomb__tile:not(.is-live),
+.honeycomb__tile:not(.is-live) .honeycomb__front {
+  transform: none;
+  transform-style: flat;
+  transition: none;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+}
+
+.honeycomb__tile:not(.is-live) .honeycomb__back {
+  display: none;
+}
+
+/* Yellow fades to black through these. Tiles without one stay yellow. */
+.honeycomb__shade--1 { --shade: var(--amber); }
+.honeycomb__shade--2 { --shade: var(--umber); }
+.honeycomb__shade--3 { --shade: var(--ink-tile); }
+
+/* Sits still behind a dark tile, so no yellow flashes through as it turns */
+.honeycomb__bed {
+  position: absolute;
+  transform: scale(0.985);
+}
+
+.honeycomb__bed svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--shade);
+}
+
+.honeycomb__tile.is-flipped {
+  transform: perspective(1600px) rotate3d(var(--axis-x, 0), var(--axis-y, 1), 0, 180deg);
+}
+
+.honeycomb__tile:not(.is-flipped) {
+  transform: perspective(1600px) rotate3d(var(--axis-x, 0), var(--axis-y, 1), 0, 0deg);
+}
+
+.honeycomb__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.honeycomb__front {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--honey-plain);
+  stroke: var(--honey-plain);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.honeycomb__front--filled { fill: var(--honey-fill); stroke: var(--honey-fill); }
+.honeycomb__front--outline { stroke: var(--honey-line); }
+.honeycomb__front--both { fill: var(--honey-fill); stroke: var(--honey-line); }
+
+.honeycomb__front--shaded { fill: var(--shade); stroke: var(--shade); }
+
+.honeycomb__back {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background-repeat: no-repeat;
+  transform: rotate3d(var(--axis-x, 0), var(--axis-y, 1), 0, 180deg);
+}
+
+/* The photo starts out in the tile's own colour, then clears: black into picture */
+.honeycomb__back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--shade, var(--honey-plain));
+  transition: opacity calc(var(--flip-time) * 0.4) ease-in;
+}
+
+.is-flipped .honeycomb__back::after {
+  opacity: 0;
+  transition: opacity calc(var(--flip-time) * 0.75) ease-in-out calc(var(--delay, 0s) + var(--flip-time) * 0.25);
+}
+
+/* Reduced motion: fade the tiles instead of turning them */
+@media (prefers-reduced-motion: reduce) {
+  .honeycomb__tile,
+  .honeycomb__tile.is-flipped,
+  .honeycomb__tile:not(.is-flipped),
+  .honeycomb__back { transform: none; }
+
+  .honeycomb__back { opacity: 0; transition: opacity 0.3s ease; }
+  .honeycomb__back::after { display: none; }
+  .is-flipped .honeycomb__back { opacity: 1; }
+}
