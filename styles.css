@@ -149,7 +149,7 @@ button {
   outline-offset: 3px;
 }
 
-/* The hero and the work row are sized from this */
+/* The work row is sized from this */
 .wrap {
   container-type: inline-size;
 }
@@ -454,17 +454,17 @@ main {
 
 /* 5. Hero ---------------------------------------------------------------- */
 
-/* With the header it is never taller than 900px or the screen */
+/* The same shape as the wide photo: 1440 by 900 at full size */
 .hero {
   position: relative;
-  height: clamp(340px, min(50cqw, 100svh - 156px), 744px);
+  aspect-ratio: 1440 / 900;
 }
 
 .portrait {
   position: relative;
   height: 100%;
   overflow: hidden;
-  border-radius: var(--radius-3xl);
+  border-radius: 36px;
   background: var(--bg-placeholder);
 }
 
@@ -475,7 +475,7 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 0% 18%;
+  object-position: 18% 20%;
 }
 
 .portrait__toggle {
@@ -1108,9 +1108,10 @@ main {
   }
 }
 
-@media (max-width: 699px) {
+/* Phones keep a tall shape, so the photo stays readable */
+@media (max-width: 700px) {
   .hero {
-    height: clamp(340px, min(112cqw, 100svh - 144px), 640px);
+    aspect-ratio: 400 / 618;
   }
 }
 

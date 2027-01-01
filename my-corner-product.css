@@ -2271,7 +2271,7 @@ body{margin:0}
 .top{grid-template-columns:auto 1fr auto;gap:6px}
 .top{margin-top:12px}
 .top nav{justify-content:center;gap:2px}
-.aw,.hire{display:none}
+.hire{display:none}
 .tab{padding:0 13px}
 .hero{padding:12px!important;border-radius:28px!important}
 .hero>:first-child{padding:16px 8px 0!important}
