@@ -622,7 +622,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;border:1.5px solid 
   <span class="lab">States and design system</span>
   <h2>Every role has empty, offline and error states.</h2>
   <p class="lede">Offline Home shows saved data: "You're offline. Showing what we saved at 09:12." Consent gets its own states too.</p>
-  <div class="states" id="states"></div>
+  <div class="states" id="state-list"></div>
   <div class="ds">
     <div class="dsc">
       <h3>Dark only, by choice</h3>
@@ -754,7 +754,7 @@ const states=[
  ['Empty','Every list has a kind first state',['Empty squad','No fixtures','No fees set','Nothing to pay','Reports inbox empty','One child']],
  ['Error','Plain words and a way forward',['Wrong code or password','Payment failed','Direct Debit failed','Message not sent','Fixtures can\'t load']],
  ['Consent','The safety states',['Waiting for your parent','Your parent said no','Can\'t message yet','Turning 18']]];
-document.getElementById('states').innerHTML=states.map(s=>`<div class="st"><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="strip" tabindex="0" aria-label="${s[0]} states">${s[2].map(n=>ph(n,'Space 14')).join('')}</div></div>`).join('');
+document.getElementById('state-list').innerHTML=states.map(s=>`<div class="st"><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="strip" tabindex="0" aria-label="${s[0]} states">${s[2].map(n=>ph(n,'Space 14')).join('')}</div></div>`).join('');
 
 /* rail + nav */
 const secs=[...document.querySelectorAll('main [data-name]')];
